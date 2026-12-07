@@ -1,34 +1,74 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" data-theme="dark" class="scroll-smooth">
 
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Chukwudi Joseph Okechukwu | Software &amp; AI Engineer</title>
+    <title>Chukwudi Joseph Okechukwu — Software &amp; AI Engineer</title>
     <meta name="description"
-        content="Portfolio of Chukwudi Joseph Okechukwu — Software & AI Engineer specializing in Python, Go, PostgreSQL, and AI-assisted full-stack development." />
+        content="Portfolio of Chukwudi Joseph Okechukwu — Software & AI Engineer specializing in Python, Go, PostgreSQL, full-stack web/mobile delivery, and AI-assisted engineering workflows." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet" />
     <style>
         :root {
-            --bg: #0b1120;
-            --bg-alt: #0f172a;
-            --card: #131c31;
-            --card-hover: #18233d;
-            --border: #1e293b;
-            --border-accent: #334155;
-            --text: #f1f5f9;
+            color-scheme: dark;
+            --bg: #070c17;
+            --bg-elevated: #0c1324;
+            --surface: #0f172a;
+            --surface-hover: #141f38;
+            --surface-banner: #090f1d;
+            --border: rgba(148, 163, 184, 0.14);
+            --border-strong: rgba(148, 163, 184, 0.28);
+            --text: #f8fafc;
+            --text-secondary: #cbd5e1;
             --text-muted: #94a3b8;
-            --primary: #3b82f6;
-            --primary-hover: #2563eb;
-            --primary-soft: rgba(59, 130, 246, 0.14);
+            --accent: #38bdf8;
+            --accent-strong: #0ea5e9;
+            --accent-soft: rgba(56, 189, 248, 0.12);
+            --accent-border: rgba(56, 189, 248, 0.32);
             --green: #10b981;
             --green-soft: rgba(16, 185, 129, 0.14);
-            --amber: #f59e0b;
-            --amber-soft: rgba(245, 158, 11, 0.14);
-            --purple: #8b5cf6;
-            --purple-soft: rgba(139, 92, 246, 0.14);
-            --shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.45);
-            --radius: 14px;
-            --max-w: 1100px;
+            --green-border: rgba(16, 185, 129, 0.32);
+            --nav-bg: rgba(7, 12, 23, 0.8);
+            --cta-bg: #f8fafc;
+            --cta-text: #0f172a;
+            --cta-hover: #e2e8f0;
+            --shadow-card: 0 18px 40px -20px rgba(0, 0, 0, 0.7);
+            --glow-hero: radial-gradient(600px circle at 50% 20%, rgba(56, 189, 248, 0.08), transparent 70%);
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --max-w: 1120px;
+        }
+
+        [data-theme="light"] {
+            color-scheme: light;
+            --bg: #f8fafc;
+            --bg-elevated: #ffffff;
+            --surface: #ffffff;
+            --surface-hover: #f1f5f9;
+            --surface-banner: #0f172a;
+            --border: rgba(15, 23, 42, 0.1);
+            --border-strong: rgba(15, 23, 42, 0.2);
+            --text: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+            --accent: #0284c7;
+            --accent-strong: #0369a1;
+            --accent-soft: rgba(2, 132, 199, 0.1);
+            --accent-border: rgba(2, 132, 199, 0.28);
+            --green: #059669;
+            --green-soft: rgba(5, 150, 105, 0.1);
+            --green-border: rgba(5, 150, 105, 0.26);
+            --nav-bg: rgba(248, 250, 252, 0.85);
+            --cta-bg: #0f172a;
+            --cta-text: #f8fafc;
+            --cta-hover: #1e293b;
+            --shadow-card: 0 14px 32px -18px rgba(15, 23, 42, 0.15);
+            --glow-hero: radial-gradient(600px circle at 50% 20%, rgba(2, 132, 199, 0.08), transparent 70%);
         }
 
         * {
@@ -37,12 +77,21 @@
             padding: 0;
         }
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 84px;
             background-color: var(--bg);
+        }
+
+        body {
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            background-image: var(--glow-hero);
+            background-attachment: fixed;
             color: var(--text);
-            line-height: 1.65;
+            line-height: 1.6;
             -webkit-font-smoothing: antialiased;
+            transition: background-color 0.25s ease, color 0.25s ease;
         }
 
         a {
@@ -50,93 +99,146 @@
             text-decoration: none;
         }
 
-        /* Navigation */
-        header {
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        /* Navbar */
+        .navbar {
             position: sticky;
             top: 0;
-            z-index: 50;
-            background: rgba(11, 17, 32, 0.85);
-            backdrop-filter: blur(12px);
+            z-index: 100;
+            background: var(--nav-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border);
         }
 
-        .nav-container {
+        .nav-inner {
             max-width: var(--max-w);
             margin: 0 auto;
-            padding: 0.95rem 1.5rem;
+            padding: 0.85rem 1.5rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 1rem;
         }
 
-        .brand {
-            font-weight: 700;
-            font-size: 1.05rem;
-            letter-spacing: -0.02em;
-            display: flex;
+        .brand-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1.5px solid var(--border-strong);
+            background: var(--surface);
+            display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.78rem;
+            letter-spacing: -0.02em;
+            color: var(--text);
+            transition: border-color 0.2s ease, transform 0.2s ease;
         }
 
-        .brand-dot {
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background: var(--primary);
-            display: inline-block;
+        .brand-badge:hover {
+            border-color: var(--accent);
+            transform: scale(1.04);
         }
 
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 1.5rem;
-            font-size: 0.92rem;
+            gap: 0.35rem;
+        }
+
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.42rem;
+            padding: 0.45rem 0.78rem;
+            border-radius: 8px;
+            font-size: 0.86rem;
+            font-weight: 500;
             color: var(--text-muted);
+            transition: color 0.18s ease, background-color 0.18s ease;
         }
 
-        .nav-links a:hover {
+        .nav-link:hover,
+        .nav-link.active {
             color: var(--text);
+            background: var(--surface-hover);
         }
 
-        /* Buttons */
-        .btn {
+        .nav-link svg {
+            width: 15px;
+            height: 15px;
+            opacity: 0.82;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .theme-toggle-btn {
+            height: 36px;
+            padding: 0 0.78rem;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-secondary);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 0.5rem;
-            padding: 0.65rem 1.2rem;
-            border-radius: 9px;
-            font-size: 0.92rem;
+            gap: 0.42rem;
+            font-size: 0.8rem;
             font-weight: 600;
-            transition: all 0.18s ease;
-            cursor: pointer;
-            border: 1px solid transparent;
+            transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
         }
 
-        .btn-primary {
-            background: var(--primary);
-            color: #ffffff;
-        }
-
-        .btn-primary:hover {
-            background: var(--primary-hover);
-            transform: translateY(-1px);
-        }
-
-        .btn-outline {
-            background: var(--card);
+        .theme-toggle-btn:hover {
+            border-color: var(--accent-border);
             color: var(--text);
-            border-color: var(--border-accent);
+            background: var(--surface-hover);
         }
 
-        .btn-outline:hover {
-            background: var(--card-hover);
-            border-color: var(--primary);
-            transform: translateY(-1px);
+        .theme-toggle-btn svg {
+            width: 15px;
+            height: 15px;
+            color: var(--accent);
         }
 
-        /* Main Wrapper */
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-secondary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .icon-btn:hover {
+            border-color: var(--border-strong);
+            color: var(--text);
+            background: var(--surface-hover);
+        }
+
+        .icon-btn svg {
+            width: 17px;
+            height: 17px;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+        }
+
+        /* Main Container */
         main {
             max-width: var(--max-w);
             margin: 0 auto;
@@ -145,803 +247,1955 @@
 
         section {
             padding: 4.5rem 0;
-            border-bottom: 1px solid var(--border);
-        }
-
-        section:last-of-type {
-            border-bottom: none;
         }
 
         /* Hero */
         .hero {
-            padding: 5.5rem 0 4.5rem;
+            min-height: calc(100vh - 68px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 3.5rem 0 2.5rem;
+            position: relative;
         }
 
-        .availability-pill {
+        .hero-grid {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            align-items: center;
+            gap: 3.5rem;
+            max-width: 940px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .avatar-wrap {
+            position: relative;
+            width: 224px;
+            height: 224px;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(145deg, var(--accent-border), var(--border));
+            box-shadow: 0 0 48px -12px rgba(56, 189, 248, 0.25);
+            flex-shrink: 0;
+        }
+
+        .avatar-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            background: var(--bg-elevated);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .avatar-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .avatar-fallback {
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 30% 30%, #1e293b, #0b1120);
+            color: var(--text);
+            font-weight: 800;
+            font-size: 3.2rem;
+            letter-spacing: -0.04em;
+        }
+
+        .avatar-fallback span {
+            color: var(--accent);
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .status-pill {
             display: inline-flex;
             align-items: center;
             gap: 0.55rem;
-            padding: 0.35rem 0.85rem;
+            padding: 0.34rem 0.85rem;
             border-radius: 999px;
             background: var(--green-soft);
-            border: 1px solid rgba(16, 185, 129, 0.3);
-            color: #6ee7b7;
-            font-size: 0.83rem;
+            border: 1px solid var(--green-border);
+            color: var(--green);
+            font-size: 0.78rem;
             font-weight: 600;
-            margin-bottom: 1.35rem;
+            margin-bottom: 1.15rem;
         }
 
-        .pulse {
-            width: 8px;
-            height: 8px;
+        [data-theme="dark"] .status-pill {
+            color: #6ee7b7;
+        }
+
+        .pulse-dot {
+            width: 7px;
+            height: 7px;
             border-radius: 50%;
             background: var(--green);
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            animation: pulse-ring 2.2s infinite;
         }
 
-        .hero h1 {
-            font-size: clamp(2.1rem, 5vw, 3.25rem);
+        @keyframes pulse-ring {
+            0% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+            }
+
+            70% {
+                box-shadow: 0 0 0 7px rgba(16, 185, 129, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+            }
+        }
+
+        .hero-name {
+            font-size: clamp(2.15rem, 4.4vw, 3.35rem);
             font-weight: 800;
-            line-height: 1.15;
-            letter-spacing: -0.03em;
-            margin-bottom: 0.65rem;
+            line-height: 1.1;
+            letter-spacing: -0.035em;
+            margin-bottom: 1.25rem;
+            min-height: 1.15em;
         }
 
-        .hero-role {
-            font-size: clamp(1.1rem, 2.5vw, 1.38rem);
-            font-weight: 600;
-            color: #60a5fa;
-            margin-bottom: 1.35rem;
+        .hero-name .accent-name {
+            color: var(--accent);
         }
 
-        .hero-bio {
-            max-width: 780px;
-            color: var(--text-muted);
-            font-size: 1.04rem;
-            margin-bottom: 2rem;
+        .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 0.9em;
+            background: var(--accent);
+            margin-left: 3px;
+            vertical-align: -0.08em;
+            animation: blink-caret 0.85s step-end infinite;
         }
 
-        .hero-bio strong {
-            color: var(--text);
-            font-weight: 600;
+        .typing-cursor.done {
+            opacity: 0;
+            animation: none;
+            transition: opacity 0.6s ease 1.2s;
         }
 
-        .hero-actions {
+        @keyframes blink-caret {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .email-row {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.85rem;
             align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.9rem;
         }
 
-        /* Section Headers */
-        .section-header {
-            margin-bottom: 2.25rem;
+        .email-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.56rem 1.05rem;
+            border-radius: 10px;
+            background: var(--accent-soft);
+            border: 1px solid var(--accent-border);
+            color: var(--accent);
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: background-color 0.2s ease, transform 0.2s ease;
         }
 
-        .section-eyebrow {
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            font-size: 0.78rem;
+        .email-pill:hover {
+            background: rgba(56, 189, 248, 0.2);
+            transform: translateY(-1px);
+        }
+
+        .copy-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.42rem;
+            padding: 0.56rem 0.9rem;
+            border-radius: 10px;
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+        }
+
+        .copy-btn:hover {
+            color: var(--text);
+            background: var(--surface);
+            border-color: var(--border);
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.7rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.62rem 1.1rem;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            border-color: var(--border-strong);
+            background: var(--surface-hover);
+        }
+
+        .btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .btn-cta {
+            background: var(--cta-bg);
+            color: var(--cta-text);
+            border-color: transparent;
+        }
+
+        .btn-cta:hover {
+            background: var(--cta-hover);
+            border-color: transparent;
+        }
+
+        .hero-metrics {
+            width: 100%;
+            padding-top: 1.35rem;
+            border-top: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.25rem;
+        }
+
+        .metric-item strong {
+            display: block;
+            font-size: 0.94rem;
             font-weight: 700;
-            color: #60a5fa;
-            margin-bottom: 0.35rem;
+            color: var(--text);
+            margin-bottom: 0.15rem;
+        }
+
+        .metric-item span {
+            display: block;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .scroll-cue {
+            margin-top: 3rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .scroll-cue a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            letter-spacing: 0.04em;
+            animation: float-down 2.2s ease-in-out infinite;
+        }
+
+        .scroll-cue a:hover {
+            color: var(--text);
+        }
+
+        @keyframes float-down {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(5px);
+            }
+        }
+
+        /* Section Titles */
+        .section-head {
+            text-align: center;
+            margin-bottom: 2.5rem;
         }
 
         .section-title {
-            font-size: 1.75rem;
-            font-weight: 750;
-            letter-spacing: -0.02em;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            font-size: clamp(1.65rem, 3vw, 2.05rem);
+            font-weight: 800;
+            letter-spacing: -0.025em;
+        }
+
+        .section-title svg {
+            width: 24px;
+            height: 24px;
+            color: var(--accent);
         }
 
         .section-subtitle {
             color: var(--text-muted);
-            font-size: 0.96rem;
-            margin-top: 0.35rem;
+            font-size: 0.93rem;
+            margin-top: 0.45rem;
         }
 
-        /* Projects Grid */
+        /* About Me */
+        .about-bio {
+            max-width: 740px;
+            margin: 0 auto 1.75rem;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.98rem;
+            line-height: 1.75;
+        }
+
+        .about-cta {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 3.25rem;
+        }
+
+        .sub-block {
+            max-width: 820px;
+            margin: 0 auto 2.75rem;
+        }
+
+        .sub-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .sub-heading {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 1.15rem;
+            color: var(--text);
+        }
+
+        .sub-heading svg {
+            width: 18px;
+            height: 18px;
+            color: var(--accent);
+        }
+
+        .tech-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .tech-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.48rem;
+            padding: 0.44rem 0.85rem;
+            border-radius: 9px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            font-size: 0.84rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: border-color 0.18s ease, transform 0.18s ease, color 0.18s ease;
+        }
+
+        .tech-chip:hover {
+            border-color: var(--accent-border);
+            color: var(--text);
+            transform: translateY(-1px);
+        }
+
+        .tech-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .strengths-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.85rem;
+        }
+
+        .strength-pill {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.82rem 1rem;
+            border-radius: 10px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .strength-pill svg {
+            width: 16px;
+            height: 16px;
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        /* Projects */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.55rem;
+            max-width: 820px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .filter-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.42rem;
+            padding: 0.44rem 0.88rem;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-secondary);
+            font-size: 0.83rem;
+            font-weight: 500;
+            transition: all 0.18s ease;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--border-strong);
+            color: var(--text);
+        }
+
+        .filter-btn.active {
+            background: var(--cta-bg);
+            color: var(--cta-text);
+            border-color: transparent;
+            font-weight: 600;
+        }
+
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 1.35rem;
         }
 
         .project-card {
-            background: var(--card);
+            background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
         }
 
         .project-card:hover {
-            transform: translateY(-3px);
-            border-color: var(--border-accent);
-            box-shadow: var(--shadow);
+            transform: translateY(-4px);
+            border-color: var(--accent-border);
+            box-shadow: var(--shadow-card);
         }
 
-        .project-top {
+        .project-card.hidden-card {
+            display: none;
+        }
+
+        .card-banner {
+            height: 148px;
+            background-color: var(--surface-banner);
+            background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+            background-size: 18px 18px;
+            border-bottom: 1px solid var(--border);
+            padding: 0.9rem 1.1rem;
             display: flex;
-            align-items: flex-start;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner-glow {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 80% 25%, rgba(56, 189, 248, 0.16), transparent 60%);
+            pointer-events: none;
+        }
+
+        .banner-code {
+            position: relative;
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.67rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #94a3b8;
+        }
+
+        .banner-visual {
+            position: relative;
+            display: flex;
+            align-items: center;
             justify-content: space-between;
             gap: 0.75rem;
-            margin-bottom: 0.75rem;
         }
 
-        .project-title {
-            font-size: 1.12rem;
+        .banner-title-preview {
+            font-size: 0.92rem;
             font-weight: 700;
-            line-height: 1.3;
+            color: #f8fafc;
+            letter-spacing: -0.01em;
         }
 
-        .badge {
-            flex-shrink: 0;
-            font-size: 0.74rem;
-            font-weight: 700;
-            padding: 0.22rem 0.6rem;
-            border-radius: 999px;
-            letter-spacing: 0.02em;
+        .banner-badge {
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.68rem;
+            padding: 0.22rem 0.55rem;
+            border-radius: 6px;
+            background: rgba(56, 189, 248, 0.14);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: #7dd3fc;
+            white-space: nowrap;
         }
 
-        .badge-active {
-            background: var(--green-soft);
+        .banner-badge.live {
+            background: rgba(16, 185, 129, 0.15);
+            border-color: rgba(16, 185, 129, 0.35);
             color: #6ee7b7;
-            border: 1px solid rgba(16, 185, 129, 0.3);
         }
 
-        .badge-dev {
-            background: var(--primary-soft);
-            color: #93c5fd;
-            border: 1px solid rgba(59, 130, 246, 0.3);
+        .card-body {
+            padding: 1.25rem 1.3rem 1.3rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
         }
 
-        .badge-deploy {
-            background: var(--amber-soft);
-            color: #fcd34d;
-            border: 1px solid rgba(245, 158, 11, 0.3);
+        .card-meta {
+            font-size: 0.77rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 0.45rem;
         }
 
-        .project-desc {
+        .card-title {
+            font-size: 1.08rem;
+            font-weight: 700;
+            line-height: 1.35;
+            margin-bottom: 0.6rem;
+            color: var(--text);
+        }
+
+        .card-desc {
+            font-size: 0.87rem;
             color: var(--text-muted);
-            font-size: 0.93rem;
+            line-height: 1.6;
             margin-bottom: 1.15rem;
+            flex: 1;
         }
 
-        .tag-list {
+        .card-tags {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.42rem;
-            margin-bottom: 1.25rem;
+            gap: 0.35rem;
+            margin-bottom: 1.1rem;
         }
 
-        .tag {
-            font-size: 0.77rem;
+        .mini-tag {
+            font-size: 0.72rem;
             font-weight: 500;
-            padding: 0.22rem 0.58rem;
+            padding: 0.18rem 0.5rem;
             border-radius: 6px;
-            background: var(--bg-alt);
+            background: var(--bg-elevated);
             border: 1px solid var(--border);
-            color: #cbd5e1;
+            color: var(--text-muted);
         }
 
-        .project-link {
+        .card-footer {
+            padding-top: 0.85rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 1.1rem;
+        }
+
+        .card-link {
             display: inline-flex;
             align-items: center;
             gap: 0.4rem;
-            font-size: 0.88rem;
+            font-size: 0.83rem;
             font-weight: 600;
-            color: #60a5fa;
-            margin-top: auto;
+            color: var(--text-secondary);
+            transition: color 0.18s ease;
         }
 
-        .project-link:hover {
-            color: #93c5fd;
-            text-decoration: underline;
+        .card-link:hover {
+            color: var(--accent);
         }
 
-        /* Skills Grid */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-            gap: 1.25rem;
+        .card-link svg {
+            width: 15px;
+            height: 15px;
         }
 
-        .skill-box {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 1.35rem;
+        /* Career & Education Timeline */
+        .timeline-wrap {
+            max-width: 820px;
+            margin: 0 auto;
+            position: relative;
+            padding-left: 2.75rem;
         }
 
-        .skill-box h3 {
-            font-size: 0.98rem;
-            font-weight: 700;
-            margin-bottom: 0.3rem;
-            color: var(--text);
+        .timeline-wrap::before {
+            content: "";
+            position: absolute;
+            left: 15px;
+            top: 8px;
+            bottom: 16px;
+            width: 2px;
+            background: var(--border);
         }
 
-        .skill-note {
-            font-size: 0.78rem;
-            color: #60a5fa;
-            margin-bottom: 0.85rem;
-            font-weight: 600;
+        .timeline-entry {
+            position: relative;
+            margin-bottom: 1.35rem;
         }
 
-        /* Experience & Credentials */
-        .two-col {
-            display: grid;
-            grid-template-columns: 1.35fr 1fr;
-            gap: 2rem;
+        .timeline-entry:last-child {
+            margin-bottom: 0;
         }
 
-        .timeline-item {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 1.3rem 1.4rem;
-            margin-bottom: 1rem;
-        }
-
-        .timeline-header {
+        .timeline-node {
+            position: absolute;
+            left: -2.75rem;
+            top: 1.15rem;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--bg-elevated);
+            border: 2px solid var(--border-strong);
             display: flex;
-            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            z-index: 2;
+        }
+
+        .timeline-node svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .timeline-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1.25rem 1.4rem;
+            transition: border-color 0.2s ease;
+        }
+
+        .timeline-card:hover {
+            border-color: var(--border-strong);
+        }
+
+        .timeline-top {
+            display: flex;
+            align-items: center;
             justify-content: space-between;
-            align-items: baseline;
-            gap: 0.5rem;
-            margin-bottom: 0.25rem;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.35rem;
         }
 
         .timeline-role {
+            font-size: 1.03rem;
             font-weight: 700;
-            font-size: 1.02rem;
-        }
-
-        .timeline-date {
-            font-size: 0.82rem;
-            color: #60a5fa;
-            font-weight: 600;
-        }
-
-        .timeline-org {
-            font-size: 0.88rem;
-            color: var(--text-muted);
-            margin-bottom: 0.6rem;
-            font-weight: 500;
-        }
-
-        .timeline-desc {
-            font-size: 0.91rem;
-            color: var(--text-muted);
-        }
-
-        .cred-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 1.35rem;
-            margin-bottom: 1rem;
-        }
-
-        .cred-card h3 {
-            font-size: 1rem;
-            font-weight: 700;
-            margin-bottom: 0.85rem;
             color: var(--text);
         }
 
-        .cred-list {
+        .role-badge {
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 0.2rem 0.62rem;
+            border-radius: 999px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        .timeline-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 0.8rem;
+        }
+
+        .timeline-meta svg {
+            width: 14px;
+            height: 14px;
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .timeline-bullets {
             list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 0.85rem;
+            gap: 0.48rem;
         }
 
-        .cred-list li {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            padding-left: 0.85rem;
-            border-left: 2px solid var(--primary);
+        .timeline-bullets li {
+            position: relative;
+            padding-left: 1rem;
+            font-size: 0.87rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
         }
 
-        .cred-list strong {
-            color: var(--text);
-            display: block;
-            font-weight: 600;
+        .timeline-bullets li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.56em;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--accent);
         }
 
-        /* Contact Section */
+        /* Contact */
+        .contact-grid {
+            max-width: 820px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.15rem;
+        }
+
         .contact-card {
-            background: linear-gradient(135deg, #131c31 0%, #0f172a 100%);
-            border: 1px solid var(--border-accent);
-            border-radius: var(--radius);
-            padding: 2.25rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1.85rem 1.25rem;
+            text-align: center;
             display: flex;
-            flex-wrap: wrap;
+            flex-direction: column;
             align-items: center;
-            justify-content: space-between;
+            gap: 0.45rem;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-border);
+        }
+
+        .contact-card svg {
+            width: 24px;
+            height: 24px;
+            color: var(--accent);
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-card strong {
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .contact-card span {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            word-break: break-word;
+        }
+
+        .contact-extra {
+            text-align: center;
+            margin-top: 1.35rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 2.25rem 1.5rem 2.75rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+        }
+
+        .footer-links {
+            margin-top: 0.65rem;
+            display: flex;
+            justify-content: center;
             gap: 1.5rem;
         }
 
-        .contact-info h2 {
-            font-size: 1.5rem;
-            font-weight: 750;
-            margin-bottom: 0.4rem;
+        .footer-links a:hover {
+            color: var(--text);
         }
 
-        .contact-info p {
-            color: var(--text-muted);
-            max-width: 560px;
-            font-size: 0.96rem;
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.55s ease, transform 0.55s ease;
         }
 
-        .contact-meta {
-            margin-top: 0.9rem;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1.15rem;
-            font-size: 0.9rem;
-            color: #cbd5e1;
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
 
-        footer {
-            max-width: var(--max-w);
-            margin: 0 auto;
-            padding: 2rem 1.5rem 3rem;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1rem;
-            color: var(--text-muted);
-            font-size: 0.86rem;
-            border-top: 1px solid var(--border);
+        /* Responsive */
+        @media (max-width: 960px) {
+            .projects-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .hero-grid {
+                gap: 2.25rem;
+            }
+
+            .avatar-wrap {
+                width: 190px;
+                height: 190px;
+            }
         }
 
-        @media (max-width: 820px) {
-            .two-col {
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--bg-elevated);
+                border-bottom: 1px solid var(--border);
+                flex-direction: column;
+                align-items: stretch;
+                padding: 0.75rem 1.5rem 1rem;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: inline-flex;
+            }
+
+            .hero {
+                min-height: auto;
+                padding-top: 2.75rem;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 1.75rem;
+            }
+
+            .avatar-wrap {
+                margin: 0 auto;
+                width: 170px;
+                height: 170px;
+            }
+
+            .hero-content {
+                align-items: center;
+            }
+
+            .email-row,
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-metrics {
+                grid-template-columns: 1fr;
+                gap: 0.9rem;
+                text-align: center;
+            }
+
+            .strengths-grid,
+            .projects-grid,
+            .contact-grid {
                 grid-template-columns: 1fr;
             }
 
-            .nav-links {
-                display: none;
+            .timeline-wrap {
+                padding-left: 2.35rem;
+            }
+
+            .timeline-wrap::before {
+                left: 12px;
+            }
+
+            .timeline-node {
+                left: -2.35rem;
+                width: 26px;
+                height: 26px;
             }
         }
     </style>
 </head>
 
 <body>
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="nav-inner">
+            <a href="#home" class="brand-badge" aria-label="Chukwudi Joseph Okechukwu Home">CJ</a>
 
-    <header>
-        <div class="nav-container">
-            <a href="#" class="brand">
-                <span class="brand-dot"></span>
-                <span>Chukwudi J. Okechukwu</span>
-            </a>
-            <nav class="nav-links" aria-label="Primary Navigation">
-                <a href="#projects">Projects</a>
-                <a href="#skills">Skills</a>
-                <a href="#experience">Experience</a>
-                <a href="#contact">Contact</a>
+            <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+                <a href="#home" class="nav-link active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z" />
+                    </svg>
+                    <span>Start</span>
+                </a>
+                <a href="#about" class="nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                    <span>About Me</span>
+                </a>
+                <a href="#projects" class="nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <polyline points="16 18 22 12 16 6" />
+                        <polyline points="8 6 2 12 8 18" />
+                    </svg>
+                    <span>Projects</span>
+                </a>
+                <a href="#education" class="nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                        <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                    </svg>
+                    <span>Education</span>
+                </a>
+                <a href="#contact" class="nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <rect width="20" height="16" x="2" y="4" rx="2" />
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                    </svg>
+                    <span>Contact</span>
+                </a>
             </nav>
-            <a href="./Chukwudi_Joseph_Okechukwu_CV.pdf" class="btn btn-primary" download>Download CV</a>
+
+            <div class="nav-actions">
+                <button type="button" class="theme-toggle-btn" id="themeToggle" aria-label="Switch to light mode"
+                    title="Switch to light mode">
+                    <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4" />
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                    </svg>
+                    <svg id="themeIconMoon" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                    </svg>
+                    <span id="themeToggleText">Light</span>
+                </button>
+                <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <line x1="4" x2="20" y1="12" y2="12" />
+                        <line x1="4" x2="20" y1="6" y2="6" />
+                        <line x1="4" x2="20" y1="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
         </div>
     </header>
 
     <main>
         <!-- HERO -->
-        <section class="hero" id="about">
-            <div class="availability-pill">
-                <span class="pulse"></span>
-                <span>Open to Software Engineering &amp; AI Engineering Internships</span>
+        <section class="hero" id="home">
+            <div class="hero-grid">
+                <div class="avatar-wrap">
+                    <div class="avatar-inner">
+                        <img src="https://github.com/Chuksbrownj.png" alt="Chukwudi Joseph Okechukwu"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                        <div class="avatar-fallback" aria-hidden="true">CJ<span>O</span></div>
+                    </div>
+                </div>
+
+                <div class="hero-content">
+                    <div class="status-pill">
+                        <span class="pulse-dot"></span>
+                        <span>Open to Software &amp; AI Engineering Internships &bull; Lagos / Remote</span>
+                    </div>
+
+                    <h1 class="hero-name" aria-label="Chukwudi Joseph Okechukwu">
+                        <span id="typedFirst"></span><span class="accent-name" id="typedLast"></span><span
+                            class="typing-cursor" id="typingCursor"></span>
+                    </h1>
+
+                    <div class="email-row">
+                        <a href="mailto:Alvainsmart@gmail.com" class="email-pill">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="20" height="16" x="2" y="4" rx="2" />
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                            </svg>
+                            <span>Alvainsmart@gmail.com</span>
+                        </a>
+                        <button type="button" class="copy-btn" id="copyEmailBtn">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                            </svg>
+                            <span id="copyEmailLabel">Copy</span>
+                        </button>
+                    </div>
+
+                    <div class="hero-buttons">
+                        <a href="https://github.com/Chuksbrownj" target="_blank" rel="noopener noreferrer" class="btn">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+                            </svg>
+                            <span>GitHub</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/chuksbrownj/" target="_blank" rel="noopener noreferrer"
+                            class="btn">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+                            </svg>
+                            <span>LinkedIn</span>
+                        </a>
+                        <a href="#projects" class="btn btn-cta">
+                            <span>View Projects</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m9 18 6-6-6-6" />
+                            </svg>
+                        </a>
+                    </div>
+
+                    <div class="hero-metrics">
+                        <div class="metric-item">
+                            <strong>5+ Shipped &amp; Active Builds</strong>
+                            <span>POS, EdTech, Health &amp; Mobile</span>
+                        </div>
+                        <div class="metric-item">
+                            <strong>Co-Founder, Official MSC</strong>
+                            <span>Collaborative Software Studio</span>
+                        </div>
+                        <div class="metric-item">
+                            <strong>Learn2Earn NG &amp; Stellar</strong>
+                            <span>Cohort 1 Fellow &amp; OSS Contributor</span>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <h1>Chukwudi Joseph Okechukwu</h1>
-            <p class="hero-role">Software &amp; AI Engineer | Python, Go, PostgreSQL &amp; AI Workflows</p>
-            <p class="hero-bio">
-                Software and AI engineer building backend services, full-stack web applications, desktop systems, mobile
-                apps, and LLM-powered solutions by pairing foundational <strong>Python, Go, PostgreSQL, SQLite, and
-                    Git</strong> skills with <strong>AI-assisted code generation and peer collaboration</strong>.
-                Co-building production software at <strong>Official MSC</strong>, training as a Fellow at
-                <strong>Learn2Earn NG</strong>, and contributing to open-source repositories in the <strong>Stellar
-                    ecosystem</strong>.
+
+            <div class="scroll-cue">
+                <a href="#about">
+                    <span>Scroll</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m6 9 6 6 6-6" />
+                    </svg>
+                </a>
+            </div>
+        </section>
+
+        <!-- ABOUT ME -->
+        <section id="about" class="reveal">
+            <div class="section-head">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                    <span>About Me</span>
+                </h2>
+            </div>
+
+            <p class="about-bio">
+                Software and AI engineer building backend services, full-stack web applications, desktop suites, mobile
+                apps, and LLM-powered solutions by pairing foundational Python, Go, PostgreSQL, SQLite, and Git skills
+                with AI-assisted code generation and peer collaboration. Built and shipped production and prototype
+                software across point-of-sale, education, healthcare, social commerce, and conversational AI
+                domains—co-building at Official MSC, training as a Fellow at Learn2Earn NG, and contributing to
+                open-source repositories in the Stellar ecosystem.
             </p>
-            <div class="hero-actions">
-                <a href="#projects" class="btn btn-primary">Explore Featured Projects</a>
-                <a href="./Chukwudi_Joseph_Okechukwu_CV.pdf" class="btn btn-outline" download>Download CV (PDF)</a>
-                <a href="https://github.com/Chuksbrownj" target="_blank" rel="noopener noreferrer"
-                    class="btn btn-outline">GitHub</a>
-                <a href="https://www.linkedin.com/in/chuksbrownj/" target="_blank" rel="noopener noreferrer"
-                    class="btn btn-outline">LinkedIn</a>
+
+            <div class="about-cta">
+                <a href="./Chukwudi_Joseph_Okechukwu_CV.pdf" class="btn" download>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" />
+                        <line x1="12" x2="12" y1="15" y2="3" />
+                    </svg>
+                    <span>Download CV</span>
+                </a>
+            </div>
+
+            <div class="sub-block">
+                <h3 class="sub-heading">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path
+                            d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                    </svg>
+                    <span>Technical Skills</span>
+                </h3>
+
+                <div class="tech-chips">
+                    <span class="tech-chip"><span class="tech-dot" style="background:#3776ab"></span>Python</span>
+                    <span class="tech-chip"><span class="tech-dot" style="background:#00add8"></span>Go (Golang)</span>
+                    <span class="tech-chip"><span class="tech-dot" style="background:#3178c6"></span>TypeScript</span>
+                    <span class="tech-chip"><span class="tech-dot" style="background:#f7df1e"></span>JavaScript</span>
+                    <span class="tech-chip"><span class="tech-dot" style="background:#dea584"></span>Rust (Axum)</span>
+                    <span class="tech-chip"><span class="tech-dot" style="background:#38bdf8"></span>Next.js</span>
+                    <span class="tech-chip"><span class="tech-dot" style="background:#61dafb"></span>React</span>
+                    <span class="tech-chip"><span class="tech-dot" style="background:#54c5f8"></span>Flutter</span>
+                    <span class="tech-chip"><span class="tech-dot" style="background:#00add8"></span>Go Fiber</span>
+                    <span class="tech-chip"><span class="tech-dot" style="background:#009688"></span>FastAPI</span>
+                    <span class="tech-chip"><span class="tech-dot" style="background:#68a063"></span>Node.js</span>
+                    <span class="tech-chip"><span class="tech-dot" style="background:#336791"></span>PostgreSQL</span>
+                    <span class="tech-chip"><span class="tech-dot" style="background:#0f80cc"></span>SQLite</span>
+                    <span class="tech-chip"><span class="tech-dot" style="background:#dc382d"></span>Redis</span>
+                    <span class="tech-chip"><span class="tech-dot" style="background:#f38020"></span>Cloudflare D1 &amp;
+                        Workers</span>
+                    <span class="tech-chip"><span class="tech-dot" style="background:#c5f74f"></span>Drizzle ORM</span>
+                    <span class="tech-chip"><span class="tech-dot" style="background:#5a67d8"></span>Prisma ORM</span>
+                    <span class="tech-chip"><span class="tech-dot" style="background:#38bdf8"></span>Tailwind CSS</span>
+                    <span class="tech-chip"><span class="tech-dot" style="background:#9feaf9"></span>Electron /
+                        Tauri</span>
+                    <span class="tech-chip"><span class="tech-dot" style="background:#2496ed"></span>Docker</span>
+                    <span class="tech-chip"><span class="tech-dot" style="background:#2088ff"></span>GitHub
+                        Actions</span>
+                    <span class="tech-chip"><span class="tech-dot" style="background:#f05032"></span>Git</span>
+                    <span class="tech-chip"><span class="tech-dot" style="background:#fcc624"></span>Linux
+                        (Ubuntu)</span>
+                    <span class="tech-chip"><span class="tech-dot" style="background:#a78bfa"></span>LLM Workflows &amp;
+                        NumPy/Pandas</span>
+                </div>
+            </div>
+
+            <div class="sub-block">
+                <h3 class="sub-heading">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                        <circle cx="9" cy="7" r="4" />
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                    </svg>
+                    <span>Strengths &amp; Collaboration</span>
+                </h3>
+
+                <div class="strengths-grid">
+                    <div class="strength-pill">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                            <polyline points="22 4 12 14.01 9 11.01" />
+                        </svg>
+                        <span>End-to-End Product Delivery</span>
+                    </div>
+                    <div class="strength-pill">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+                        </svg>
+                        <span>AI-Assisted Engineering</span>
+                    </div>
+                    <div class="strength-pill">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                        <span>Peer &amp; Studio Collaboration</span>
+                    </div>
+                    <div class="strength-pill">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <line x1="16" x2="8" y1="13" y2="13" />
+                            <line x1="16" x2="8" y1="17" y2="17" />
+                        </svg>
+                        <span>Documentation &amp; Data Accuracy</span>
+                    </div>
+                    <div class="strength-pill">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="18" cy="18" r="3" />
+                            <circle cx="6" cy="6" r="3" />
+                            <path d="M13 6h3a2 2 0 0 1 2 2v7" />
+                            <line x1="6" x2="6" y1="9" y2="21" />
+                        </svg>
+                        <span>Open-Source Contribution</span>
+                    </div>
+                    <div class="strength-pill">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                        </svg>
+                        <span>User-Focused Execution</span>
+                    </div>
+                </div>
             </div>
         </section>
 
         <!-- PROJECTS -->
-        <section id="projects">
-            <div class="section-header">
-                <div class="section-eyebrow">Selected Builds</div>
-                <h2 class="section-title">Featured Software &amp; AI Projects</h2>
-                <p class="section-subtitle">Production deployments, collaborative studio products, and active full-stack
-                    builds.</p>
+        <section id="projects" class="reveal">
+            <div class="section-head">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <polyline points="16 18 22 12 16 6" />
+                        <polyline points="8 6 2 12 8 18" />
+                    </svg>
+                    <span>Projects</span>
+                </h2>
+                <p class="section-subtitle" id="filterStatus">Show all technologies</p>
             </div>
 
-            <div class="projects-grid">
-                <!-- Project 1 -->
-                <article class="project-card">
-                    <div>
-                        <div class="project-top">
-                            <h3 class="project-title">RMS-Showcase — Restaurant Management System</h3>
-                            <span class="badge badge-active">Active Use</span>
-                        </div>
-                        <p class="project-desc">
-                            Co-built with peers (Official MSC) and AI-assisted development workflows to deploy an
-                            offline-first POS, Kitchen Display System (KDS), and dual-workspace suite isolating
-                            Restaurant and Bar &amp; Grill operations.
-                        </p>
-                        <div class="tag-list">
-                            <span class="tag">Go (Fiber)</span>
-                            <span class="tag">SQLite</span>
-                            <span class="tag">Cloudflare Workers/D1</span>
-                            <span class="tag">Node.js</span>
-                            <span class="tag">Rust</span>
-                            <span class="tag">.NET Android</span>
-                            <span class="tag">Vanilla JS</span>
+            <div class="filter-bar" role="tablist" aria-label="Filter projects by technology">
+                <button type="button" class="filter-btn active" data-filter="all">All</button>
+                <button type="button" class="filter-btn" data-filter="go">Go</button>
+                <button type="button" class="filter-btn" data-filter="python">Python</button>
+                <button type="button" class="filter-btn" data-filter="nextjs">Next.js</button>
+                <button type="button" class="filter-btn" data-filter="typescript">TypeScript</button>
+                <button type="button" class="filter-btn" data-filter="react">React</button>
+                <button type="button" class="filter-btn" data-filter="flutter">Flutter</button>
+                <button type="button" class="filter-btn" data-filter="rust">Rust</button>
+                <button type="button" class="filter-btn" data-filter="postgresql">PostgreSQL</button>
+                <button type="button" class="filter-btn" data-filter="sqlite">SQLite</button>
+                <button type="button" class="filter-btn" data-filter="docker">Docker</button>
+            </div>
+
+            <div class="projects-grid" id="projectsGrid">
+                <!-- Project 1: RMS-Showcase -->
+                <article class="project-card" data-tech="go sqlite nodejs rust cloudflare">
+                    <div class="card-banner">
+                        <div class="banner-glow"></div>
+                        <div class="banner-code">RMS-SHOWCASE // POS &amp; KDS</div>
+                        <div class="banner-visual">
+                            <span class="banner-title-preview">Restaurant &amp; Bar Suite</span>
+                            <span class="banner-badge live">Active Use</span>
                         </div>
                     </div>
-                    <a href="https://github.com/Chuksbrownj/RMS-Showcase" target="_blank" rel="noopener noreferrer"
-                        class="project-link">
-                        View Source on GitHub &rarr;
-                    </a>
+                    <div class="card-body">
+                        <div class="card-meta">Official MSC &bull; Go Fiber + SQLite + Rust</div>
+                        <h3 class="card-title">RMS-Showcase &mdash; Restaurant Management System</h3>
+                        <p class="card-desc">
+                            Co-built an offline-first POS, Kitchen Display System (KDS), and dual-workspace suite
+                            isolating Restaurant and Bar &amp; Grill operations. Integrates Go (Fiber), SQLite,
+                            Cloudflare Workers/D1, Node.js WhatsApp bridge, Rust tunneling &amp; ZKTeco attendance, and
+                            .NET Android ordering.
+                        </p>
+                        <div class="card-tags">
+                            <span class="mini-tag">Go (Fiber)</span>
+                            <span class="mini-tag">SQLite</span>
+                            <span class="mini-tag">Cloudflare Workers/D1</span>
+                            <span class="mini-tag">Rust</span>
+                            <span class="mini-tag">Node.js</span>
+                            <span class="mini-tag">.NET Android</span>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://github.com/Chuksbrownj/RMS-Showcase" target="_blank"
+                                rel="noopener noreferrer" class="card-link">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="16 18 22 12 16 6" />
+                                    <polyline points="8 6 2 12 8 18" />
+                                </svg>
+                                <span>Code</span>
+                            </a>
+                        </div>
+                    </div>
                 </article>
 
-                <!-- Project 2 -->
-                <article class="project-card">
-                    <div>
-                        <div class="project-top">
-                            <h3 class="project-title">FlowTrack — Training &amp; School Management</h3>
-                            <span class="badge badge-active">Active Use</span>
+                <!-- Project 2: FlowTrack -->
+                <article class="project-card" data-tech="nextjs typescript postgresql">
+                    <div class="card-banner">
+                        <div class="banner-glow"></div>
+                        <div class="banner-code">FLOWTRACK // MULTI-ROLE EDTECH</div>
+                        <div class="banner-visual">
+                            <span class="banner-title-preview">School &amp; Training Hub</span>
+                            <span class="banner-badge live">Live App</span>
                         </div>
-                        <p class="project-desc">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">Full-Stack Platform &bull; Next.js + Neon Postgres</div>
+                        <h3 class="card-title">FlowTrack &mdash; Training &amp; School Management</h3>
+                        <p class="card-desc">
                             Built and deployed a multi-role training and school management platform (Student, Admin,
-                            Master Admin) for attendance, exams, scores, schedules, and analytics reports using
-                            AI-assisted full-stack code generation.
+                            Master Admin) for attendance, exams, scores, schedules, and analytics reports using Next.js,
+                            TypeScript, Tailwind CSS, shadcn/ui, Drizzle ORM, Neon PostgreSQL, Auth.js, and Recharts.
                         </p>
-                        <div class="tag-list">
-                            <span class="tag">Next.js</span>
-                            <span class="tag">TypeScript</span>
-                            <span class="tag">Tailwind CSS</span>
-                            <span class="tag">shadcn/ui</span>
-                            <span class="tag">Drizzle ORM</span>
-                            <span class="tag">Neon PostgreSQL</span>
-                            <span class="tag">Auth.js</span>
-                            <span class="tag">Recharts</span>
+                        <div class="card-tags">
+                            <span class="mini-tag">Next.js</span>
+                            <span class="mini-tag">TypeScript</span>
+                            <span class="mini-tag">Drizzle ORM</span>
+                            <span class="mini-tag">Neon PostgreSQL</span>
+                            <span class="mini-tag">Auth.js</span>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://www.thrillflowtrack.com/" target="_blank" rel="noopener noreferrer"
+                                class="card-link">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                                    <polyline points="15 3 21 3 21 9" />
+                                    <line x1="10" x2="21" y1="14" y2="3" />
+                                </svg>
+                                <span>Live Demo</span>
+                            </a>
                         </div>
                     </div>
-                    <a href="https://www.thrillflowtrack.com/" target="_blank" rel="noopener noreferrer"
-                        class="project-link">
-                        Visit Live Platform &rarr;
-                    </a>
                 </article>
 
-                <!-- Project 3 -->
-                <article class="project-card">
-                    <div>
-                        <div class="project-top">
-                            <h3 class="project-title">Cravey — Social Dining &amp; Meetup Mobile App</h3>
-                            <span class="badge badge-dev">Active Development</span>
-                        </div>
-                        <p class="project-desc">
-                            Co-developing a social connection and dining mobile application (Discover, Treats, Meetups,
-                            Squad, Me) integrated directly with the Restaurant Management System (RMS) menu and order
-                            API.
-                        </p>
-                        <div class="tag-list">
-                            <span class="tag">Flutter</span>
-                            <span class="tag">Rust (Axum)</span>
-                            <span class="tag">PostgreSQL (sqlx)</span>
-                            <span class="tag">Argon2id</span>
-                            <span class="tag">Resend</span>
-                            <span class="tag">Google Sign-In</span>
-                            <span class="tag">OpenAPI</span>
+                <!-- Project 3: Cravey -->
+                <article class="project-card" data-tech="flutter rust postgresql">
+                    <div class="card-banner">
+                        <div class="banner-glow"></div>
+                        <div class="banner-code">CRAVEY // FLUTTER + AXUM API</div>
+                        <div class="banner-visual">
+                            <span class="banner-title-preview">Social Dining Mobile</span>
+                            <span class="banner-badge">In Progress</span>
                         </div>
                     </div>
-                    <a href="https://github.com/Chuksbrownj/Cravey" target="_blank" rel="noopener noreferrer"
-                        class="project-link">
-                        View Source on GitHub &rarr;
-                    </a>
+                    <div class="card-body">
+                        <div class="card-meta">Official MSC &bull; Flutter + Rust (Axum)</div>
+                        <h3 class="card-title">Cravey &mdash; Social Dining &amp; Meetup App</h3>
+                        <p class="card-desc">
+                            Co-developing a social connection and dining mobile app (Discover, Treats, Meetups, Squad, Me)
+                            integrated directly with the RMS menu and order API. Pairs a Flutter client with a Rust
+                            (Axum) and PostgreSQL (sqlx) backend featuring Argon2id auth, Resend OTP, and Google Sign-In.
+                        </p>
+                        <div class="card-tags">
+                            <span class="mini-tag">Flutter</span>
+                            <span class="mini-tag">Rust (Axum)</span>
+                            <span class="mini-tag">PostgreSQL (sqlx)</span>
+                            <span class="mini-tag">Argon2id</span>
+                            <span class="mini-tag">OpenAPI</span>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://github.com/Chuksbrownj/Cravey" target="_blank" rel="noopener noreferrer"
+                                class="card-link">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="16 18 22 12 16 6" />
+                                    <polyline points="8 6 2 12 8 18" />
+                                </svg>
+                                <span>Code</span>
+                            </a>
+                        </div>
+                    </div>
                 </article>
 
-                <!-- Project 4 -->
-                <article class="project-card">
-                    <div>
-                        <div class="project-top">
-                            <h3 class="project-title">Divine Hands Hospital — HIMS Desktop Suite</h3>
-                            <span class="badge badge-deploy">Awaiting Deployment</span>
+                <!-- Project 4: Divine Hands Hospital -->
+                <article class="project-card" data-tech="react typescript go python postgresql docker">
+                    <div class="card-banner">
+                        <div class="banner-glow"></div>
+                        <div class="banner-code">HIMS SUITE // LAN &amp; OFFLINE</div>
+                        <div class="banner-visual">
+                            <span class="banner-title-preview">Hospital Desktop Suite</span>
+                            <span class="banner-badge">Pre-Deploy</span>
                         </div>
-                        <p class="project-desc">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">Desktop &amp; Microservices &bull; Go + FastAPI</div>
+                        <h3 class="card-title">Divine Hands Hospital &mdash; HIMS Suite</h3>
+                        <p class="card-desc">
                             Collaborated on a multi-PC LAN/offline-capable desktop Hospital Information Management
-                            System covering patient records, clinical workflows, pharmacy, laboratory, billing, and RBAC
-                            auditing.
+                            System covering patient records, clinical workflows, pharmacy, lab, billing, and RBAC
+                            auditing using Electron/Tauri, React, Go, Python FastAPI, PostgreSQL, Redis, MinIO/S3, and
+                            Docker.
                         </p>
-                        <div class="tag-list">
-                            <span class="tag">Electron / Tauri</span>
-                            <span class="tag">React</span>
-                            <span class="tag">TypeScript</span>
-                            <span class="tag">Go</span>
-                            <span class="tag">FastAPI</span>
-                            <span class="tag">PostgreSQL</span>
-                            <span class="tag">Redis</span>
-                            <span class="tag">MinIO/S3</span>
-                            <span class="tag">Docker</span>
+                        <div class="card-tags">
+                            <span class="mini-tag">Electron / Tauri</span>
+                            <span class="mini-tag">React</span>
+                            <span class="mini-tag">Go</span>
+                            <span class="mini-tag">FastAPI</span>
+                            <span class="mini-tag">PostgreSQL</span>
+                            <span class="mini-tag">Docker</span>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://github.com/Chuksbrownj/Divine-Hands-Hospital-App" target="_blank"
+                                rel="noopener noreferrer" class="card-link">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="16 18 22 12 16 6" />
+                                    <polyline points="8 6 2 12 8 18" />
+                                </svg>
+                                <span>Code</span>
+                            </a>
                         </div>
                     </div>
-                    <a href="https://github.com/Chuksbrownj/Divine-Hands-Hospital-App" target="_blank"
-                        rel="noopener noreferrer" class="project-link">
-                        View Source on GitHub &rarr;
-                    </a>
                 </article>
 
-                <!-- Project 5 -->
-                <article class="project-card">
-                    <div>
-                        <div class="project-top">
-                            <h3 class="project-title">Savi — Multi-Interface Laundry Platform</h3>
-                            <span class="badge badge-dev">Active Development</span>
+                <!-- Project 5: Savi -->
+                <article class="project-card" data-tech="nextjs react typescript postgresql">
+                    <div class="card-banner">
+                        <div class="banner-glow"></div>
+                        <div class="banner-code">SAVI // PNPM MONOREPO</div>
+                        <div class="banner-visual">
+                            <span class="banner-title-preview">Multi-App Laundry Ops</span>
+                            <span class="banner-badge">In Progress</span>
                         </div>
-                        <p class="project-desc">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">Full-Stack Monorepo &bull; Next.js + Prisma</div>
+                        <h3 class="card-title">Savi &mdash; Multi-Interface Laundry Platform</h3>
+                        <p class="card-desc">
                             Developed a pnpm monorepo unifying separate Customer, Business, Dispatch, and API web
-                            applications around a shared PostgreSQL and Prisma ORM data model in Next.js and React using
-                            AI-assisted coding.
+                            applications around a shared PostgreSQL and Prisma ORM data model using Next.js, React, and
+                            AI-assisted full-stack engineering.
                         </p>
-                        <div class="tag-list">
-                            <span class="tag">Next.js</span>
-                            <span class="tag">React</span>
-                            <span class="tag">Prisma ORM</span>
-                            <span class="tag">PostgreSQL</span>
-                            <span class="tag">pnpm Monorepo</span>
+                        <div class="card-tags">
+                            <span class="mini-tag">Next.js</span>
+                            <span class="mini-tag">React</span>
+                            <span class="mini-tag">Prisma ORM</span>
+                            <span class="mini-tag">PostgreSQL</span>
+                            <span class="mini-tag">pnpm Monorepo</span>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://github.com/Chuksbrownj/Savi" target="_blank" rel="noopener noreferrer"
+                                class="card-link">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="16 18 22 12 16 6" />
+                                    <polyline points="8 6 2 12 8 18" />
+                                </svg>
+                                <span>Code</span>
+                            </a>
                         </div>
                     </div>
-                    <a href="https://github.com/Chuksbrownj/Savi" target="_blank" rel="noopener noreferrer"
-                        class="project-link">
-                        View Source on GitHub &rarr;
-                    </a>
+                </article>
+
+                <!-- Project 6: Stellar Ecosystem Contributions -->
+                <article class="project-card" data-tech="git">
+                    <div class="card-banner">
+                        <div class="banner-glow"></div>
+                        <div class="banner-code">STELLAR // OPEN SOURCE</div>
+                        <div class="banner-visual">
+                            <span class="banner-title-preview">Stellar OSS Contributions</span>
+                            <span class="banner-badge live">Ongoing</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">Open Source &bull; Stellar Ecosystem</div>
+                        <h3 class="card-title">Stellar Ecosystem Open-Source</h3>
+                        <p class="card-desc">
+                            Contributing code improvements, issue triage, and technical documentation across open-source
+                            repositories in the Stellar blockchain ecosystem while strengthening collaborative Git
+                            workflows and code review practices.
+                        </p>
+                        <div class="card-tags">
+                            <span class="mini-tag">Git</span>
+                            <span class="mini-tag">Open Source</span>
+                            <span class="mini-tag">Issue Triage</span>
+                            <span class="mini-tag">Documentation</span>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://github.com/Chuksbrownj" target="_blank" rel="noopener noreferrer"
+                                class="card-link">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="16 18 22 12 16 6" />
+                                    <polyline points="8 6 2 12 8 18" />
+                                </svg>
+                                <span>GitHub Profile</span>
+                            </a>
+                        </div>
+                    </div>
                 </article>
             </div>
         </section>
 
-        <!-- SKILLS -->
-        <section id="skills">
-            <div class="section-header">
-                <div class="section-eyebrow">Technical Toolkit</div>
-                <h2 class="section-title">Skills &amp; Engineering Stack</h2>
-                <p class="section-subtitle">Combining core backend foundations with AI-assisted full-stack product
-                    delivery.</p>
+        <!-- CAREER & EDUCATION -->
+        <section id="education" class="reveal">
+            <div class="section-head">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                        <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                    </svg>
+                    <span>Career &amp; Education</span>
+                </h2>
             </div>
 
-            <div class="skills-grid">
-                <div class="skill-box">
-                    <h3>Languages &amp; Core</h3>
-                    <div class="skill-note">Foundational Proficiency</div>
-                    <div class="tag-list">
-                        <span class="tag">Python</span>
-                        <span class="tag">Go (Golang)</span>
-                        <span class="tag">SQL</span>
-                        <span class="tag">Git</span>
-                        <span class="tag">Linux (Ubuntu)</span>
+            <div class="timeline-wrap">
+                <!-- 1. Official MSC -->
+                <article class="timeline-entry">
+                    <div class="timeline-node" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="20" height="14" x="2" y="7" rx="2" ry="2" />
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                        </svg>
                     </div>
-                </div>
-
-                <div class="skill-box">
-                    <h3>Backend &amp; APIs</h3>
-                    <div class="skill-note">AI-Assisted &amp; Collaborative Delivery</div>
-                    <div class="tag-list">
-                        <span class="tag">Go Fiber</span>
-                        <span class="tag">FastAPI</span>
-                        <span class="tag">Rust (Axum)</span>
-                        <span class="tag">Node.js</span>
-                        <span class="tag">REST APIs</span>
-                        <span class="tag">OpenAPI</span>
-                        <span class="tag">Auth.js</span>
-                        <span class="tag">Google OAuth</span>
-                        <span class="tag">Argon2id</span>
-                        <span class="tag">Resend</span>
-                    </div>
-                </div>
-
-                <div class="skill-box">
-                    <h3>Data &amp; Databases</h3>
-                    <div class="skill-note">Relational, Embedded &amp; Caching</div>
-                    <div class="tag-list">
-                        <span class="tag">PostgreSQL</span>
-                        <span class="tag">Neon Postgres</span>
-                        <span class="tag">SQLite (AES-256-GCM)</span>
-                        <span class="tag">Redis</span>
-                        <span class="tag">Cloudflare D1</span>
-                        <span class="tag">Drizzle ORM</span>
-                        <span class="tag">Prisma ORM</span>
-                        <span class="tag">sqlx</span>
-                    </div>
-                </div>
-
-                <div class="skill-box">
-                    <h3>Web, Mobile &amp; Desktop</h3>
-                    <div class="skill-note">AI-Assisted Multi-Platform Delivery</div>
-                    <div class="tag-list">
-                        <span class="tag">Next.js</span>
-                        <span class="tag">React</span>
-                        <span class="tag">TypeScript / JavaScript</span>
-                        <span class="tag">Tailwind CSS</span>
-                        <span class="tag">shadcn/ui</span>
-                        <span class="tag">Recharts</span>
-                        <span class="tag">Flutter (Android)</span>
-                        <span class="tag">Electron</span>
-                        <span class="tag">Tauri</span>
-                        <span class="tag">.NET Android (C#)</span>
-                    </div>
-                </div>
-
-                <div class="skill-box">
-                    <h3>Cloud, DevOps &amp; AI Workflows</h3>
-                    <div class="skill-note">Deployment, Data &amp; LLM Tooling</div>
-                    <div class="tag-list">
-                        <span class="tag">Docker</span>
-                        <span class="tag">GitHub Actions CI/CD</span>
-                        <span class="tag">Cloudflare Workers/Tunnel</span>
-                        <span class="tag">MinIO / S3</span>
-                        <span class="tag">Vercel</span>
-                        <span class="tag">AWS</span>
-                        <span class="tag">Prompt Engineering</span>
-                        <span class="tag">Data Annotation</span>
-                        <span class="tag">LLM Agent Workflows</span>
-                        <span class="tag">NumPy / Pandas / Matplotlib</span>
-                    </div>
-                </div>
-
-                <div class="skill-box">
-                    <h3>Domain &amp; Commercial</h3>
-                    <div class="skill-note">Transferable Operations &amp; Execution</div>
-                    <div class="tag-list">
-                        <span class="tag">Content &amp; Community Operations</span>
-                        <span class="tag">Social Media Leadership</span>
-                        <span class="tag">Forex / Crypto &amp; OTC Trading</span>
-                        <span class="tag">Solar Installation &amp; Sales</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- EXPERIENCE & CREDENTIALS -->
-        <section id="experience">
-            <div class="section-header">
-                <div class="section-eyebrow">Background</div>
-                <h2 class="section-title">Experience, Education &amp; Honors</h2>
-            </div>
-
-            <div class="two-col">
-                <div>
-                    <article class="timeline-item">
-                        <div class="timeline-header">
-                            <span class="timeline-role">Co-Founder</span>
-                            <span class="timeline-date">Aug 2026 &ndash; Present</span>
+                    <div class="timeline-card">
+                        <div class="timeline-top">
+                            <h3 class="timeline-role">Co-Founder</h3>
+                            <span class="role-badge">Studio</span>
                         </div>
-                        <div class="timeline-org">Official MSC &middot; Lagos, Nigeria</div>
-                        <p class="timeline-desc">
-                            Co-founded a collaborative software studio with fellow engineers building custom software,
-                            web applications, mobile apps, and digital solutions for companies and individual
-                            clients—shipping RMS-Showcase and co-developing Cravey.
-                        </p>
-                    </article>
-
-                    <article class="timeline-item">
-                        <div class="timeline-header">
-                            <span class="timeline-role">Fellow, Learn2Earn NG (Cohort 1)</span>
-                            <span class="timeline-date">Feb 2026 &ndash; Present</span>
+                        <div class="timeline-meta">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="20" height="14" x="2" y="7" rx="2" ry="2" />
+                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                            </svg>
+                            <span>Official MSC &middot; Lagos, Nigeria &middot; Aug 2026 &ndash; Present</span>
                         </div>
-                        <div class="timeline-org">Learn2Earn NG &middot; Yaba HQ, Lagos</div>
-                        <p class="timeline-desc">
-                            Intensive software engineering fellowship covering Python, Git, NumPy/Pandas/Matplotlib, AI
-                            APIs, prompt engineering, and full-stack backend/frontend tracks.
-                        </p>
-                    </article>
-
-                    <article class="timeline-item">
-                        <div class="timeline-header">
-                            <span class="timeline-role">Open-Source Contributor</span>
-                            <span class="timeline-date">Ongoing</span>
-                        </div>
-                        <div class="timeline-org">Stellar Ecosystem</div>
-                        <p class="timeline-desc">
-                            Contributing code, issue triage, and documentation improvements across open-source
-                            repositories in the Stellar blockchain ecosystem.
-                        </p>
-                    </article>
-
-                    <article class="timeline-item">
-                        <div class="timeline-header">
-                            <span class="timeline-role">Co-Founder (Teemah AI &amp; Mechanus AI)</span>
-                            <span class="timeline-date">2024 &ndash; 2025 (Paused)</span>
-                        </div>
-                        <div class="timeline-org">Collaborative AI Product Prototypes</div>
-                        <p class="timeline-desc">
-                            Built a conversational cryptocurrency AI assistant (Teemah AI) and an automated X (Twitter)
-                            content and marketing AI workflow system (Mechanus AI) with peer collaborators.
-                        </p>
-                    </article>
-                </div>
-
-                <div>
-                    <div class="cred-card">
-                        <h3>Honors &amp; Certifications</h3>
-                        <ul class="cred-list">
-                            <li>
-                                <strong>DataCamp Scholarship Recipient, through Nithub (2026)</strong>
-                                Python Programming For Software Engineering
-                            </li>
-                            <li>
-                                <strong>Data Analysis Training (Oct 2025 &ndash; Nov 2025)</strong>
-                                Foundational Data Analytics Program
-                            </li>
-                            <li>
-                                <strong>Advanced Trading Training (Mar 2021 &ndash; Jun 2021)</strong>
-                                Eye Opening FX
-                            </li>
+                        <ul class="timeline-bullets">
+                            <li>Co-founded a collaborative software studio with fellow engineers building custom
+                                software, web applications, mobile apps, and digital solutions for companies and clients.</li>
+                            <li>Co-built and deployed an offline-first Restaurant Management System (RMS-Showcase) and
+                                currently co-developing Cravey, a social dining mobile app integrated with the RMS
+                                ordering API.</li>
                         </ul>
                     </div>
+                </article>
 
-                    <div class="cred-card">
-                        <h3>Education</h3>
-                        <ul class="cred-list">
-                            <li>
-                                <strong>Senior School Certificate Examination (SSCE)</strong>
-                                Command Day Secondary School, Nigerian Army Cantonment, Ojo, Lagos (2006 &ndash; 2011)
-                            </li>
+                <!-- 2. Learn2Earn NG -->
+                <article class="timeline-entry">
+                    <div class="timeline-node" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="20" height="14" x="2" y="7" rx="2" ry="2" />
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                        </svg>
+                    </div>
+                    <div class="timeline-card">
+                        <div class="timeline-top">
+                            <h3 class="timeline-role">Fellow, Learn2Earn NG (Cohort 1)</h3>
+                            <span class="role-badge">Fellowship</span>
+                        </div>
+                        <div class="timeline-meta">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="20" height="14" x="2" y="7" rx="2" ry="2" />
+                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                            </svg>
+                            <span>Yaba HQ, Lagos &middot; Feb 2026 &ndash; Present</span>
+                        </div>
+                        <ul class="timeline-bullets">
+                            <li>Intensive software engineering fellowship covering Python, Git,
+                                NumPy/Pandas/Matplotlib, AI APIs, prompt engineering, and full-stack backend/frontend
+                                tracks.</li>
                         </ul>
                     </div>
-                </div>
+                </article>
+
+                <!-- 3. Stellar Ecosystem -->
+                <article class="timeline-entry">
+                    <div class="timeline-node" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="18" cy="18" r="3" />
+                            <circle cx="6" cy="6" r="3" />
+                            <path d="M13 6h3a2 2 0 0 1 2 2v7" />
+                            <line x1="6" x2="6" y1="9" y2="21" />
+                        </svg>
+                    </div>
+                    <div class="timeline-card">
+                        <div class="timeline-top">
+                            <h3 class="timeline-role">Open-Source Contributor</h3>
+                            <span class="role-badge">Open Source</span>
+                        </div>
+                        <div class="timeline-meta">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="16 18 22 12 16 6" />
+                                <polyline points="8 6 2 12 8 18" />
+                            </svg>
+                            <span>Stellar Ecosystem &middot; Ongoing</span>
+                        </div>
+                        <ul class="timeline-bullets">
+                            <li>Contributing code, issue triage, and documentation improvements across open-source
+                                repositories in the Stellar blockchain ecosystem.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- 4. Teemah AI & Mechanus AI -->
+                <article class="timeline-entry">
+                    <div class="timeline-node" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="20" height="14" x="2" y="7" rx="2" ry="2" />
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                        </svg>
+                    </div>
+                    <div class="timeline-card">
+                        <div class="timeline-top">
+                            <h3 class="timeline-role">Co-Founder (Teemah AI &amp; Mechanus AI)</h3>
+                            <span class="role-badge">AI Prototypes</span>
+                        </div>
+                        <div class="timeline-meta">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="20" height="14" x="2" y="7" rx="2" ry="2" />
+                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                            </svg>
+                            <span>Collaborative AI Ventures &middot; 2024 &ndash; 2025 (Paused)</span>
+                        </div>
+                        <ul class="timeline-bullets">
+                            <li>Co-founded Teemah AI, a conversational cryptocurrency AI agent enabling natural-language
+                                crypto buying/selling, token creation, bidding, and futures trading.</li>
+                            <li>Co-founded and trained Mechanus AI with peer collaborators for automated content creation
+                                and marketing workflows on X (Twitter).</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- 5. Solar & Trading -->
+                <article class="timeline-entry">
+                    <div class="timeline-node" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="20" height="14" x="2" y="7" rx="2" ry="2" />
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                        </svg>
+                    </div>
+                    <div class="timeline-card">
+                        <div class="timeline-top">
+                            <h3 class="timeline-role">Solar Specialist &amp; Market Trader</h3>
+                            <span class="role-badge">Independent</span>
+                        </div>
+                        <div class="timeline-meta">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="20" height="14" x="2" y="7" rx="2" ry="2" />
+                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                            </svg>
+                            <span>Lagos, Nigeria &middot; 2018 &ndash; Present</span>
+                        </div>
+                        <ul class="timeline-bullets">
+                            <li>Execute residential and commercial solar installations alongside direct sales and client
+                                consultations (2025 &ndash; Present).</li>
+                            <li>Trade forex and cryptocurrency markets using technical analysis alongside OTC/P2P trading
+                                operations (most actively 2018 &ndash; 2024), complemented by prior digital marketing
+                                and community leadership roles.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- 6. Education -->
+                <article class="timeline-entry">
+                    <div class="timeline-node" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                            <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                        </svg>
+                    </div>
+                    <div class="timeline-card">
+                        <div class="timeline-top">
+                            <h3 class="timeline-role">Senior School Certificate Examination (SSCE)</h3>
+                            <span class="role-badge">Education</span>
+                        </div>
+                        <div class="timeline-meta">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                                <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                            </svg>
+                            <span>Command Day Secondary School, Nigerian Army Cantonment, Ojo, Lagos &middot; 2006
+                                &ndash; 2011</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 7. Honors & Certifications -->
+                <article class="timeline-entry">
+                    <div class="timeline-node" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="8" r="6" />
+                            <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+                        </svg>
+                    </div>
+                    <div class="timeline-card">
+                        <div class="timeline-top">
+                            <h3 class="timeline-role">Honors &amp; Certifications</h3>
+                        </div>
+                        <div class="timeline-meta">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="8" r="6" />
+                                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+                            </svg>
+                            <span>DataCamp (Nithub) &middot; Data Analysis &middot; Trading &middot; 2021 &ndash;
+                                2026</span>
+                        </div>
+                        <ul class="timeline-bullets">
+                            <li>DataCamp Scholarship Recipient, through Nithub (2026) &mdash; Python Programming For
+                                Software Engineering.</li>
+                            <li>Data Analysis Training &mdash; Foundational Data Analytics Program (Oct 2025 &ndash;
+                                Nov 2025).</li>
+                            <li>Advanced Trading Training &mdash; Eye Opening FX (Mar 2021 &ndash; Jun 2021).</li>
+                        </ul>
+                    </div>
+                </article>
             </div>
         </section>
 
         <!-- CONTACT -->
-        <section id="contact">
-            <div class="contact-card">
-                <div class="contact-info">
-                    <h2>Let&rsquo;s Build Together</h2>
-                    <p>
-                        Available for Software Engineering and AI Engineering internship roles, as well as collaborative
-                        backend, web, and mobile builds.
-                    </p>
-                    <div class="contact-meta">
-                        <span>Lagos, Nigeria</span>
-                        <span>&bull;</span>
-                        <a href="mailto:Alvainsmart@gmail.com">Alvainsmart@gmail.com</a>
-                        <span>&bull;</span>
-                        <span>+234 816 999 9870</span>
-                    </div>
-                </div>
-                <div class="hero-actions">
-                    <a href="mailto:Alvainsmart@gmail.com" class="btn btn-primary">Email Me</a>
-                    <button type="button" class="btn btn-outline" id="copyEmailBtn" onclick="copyEmail()">Copy
-                        Email</button>
-                </div>
+        <section id="contact" class="reveal">
+            <div class="section-head">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <rect width="20" height="16" x="2" y="4" rx="2" />
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                    </svg>
+                    <span>Contact</span>
+                </h2>
             </div>
+
+            <div class="contact-grid">
+                <a href="mailto:Alvainsmart@gmail.com" class="contact-card">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <rect width="20" height="16" x="2" y="4" rx="2" />
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                    </svg>
+                    <strong>E-mail</strong>
+                    <span>Alvainsmart@gmail.com</span>
+                </a>
+
+                <a href="https://github.com/Chuksbrownj" target="_blank" rel="noopener noreferrer" class="contact-card">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+                    </svg>
+                    <strong>GitHub</strong>
+                    <span>@Chuksbrownj</span>
+                </a>
+
+                <a href="https://www.linkedin.com/in/chuksbrownj/" target="_blank" rel="noopener noreferrer"
+                    class="contact-card">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+                    </svg>
+                    <strong>LinkedIn</strong>
+                    <span>Chukwudi Joseph Okechukwu</span>
+                </a>
+            </div>
+
+            <p class="contact-extra">
+                Lagos, Nigeria &bull; <a href="tel:+2348169999870">+234 816 999 9870</a>
+            </p>
         </section>
     </main>
 
     <footer>
-        <span>&copy; 2026 Chukwudi Joseph Okechukwu. All rights reserved.</span>
-        <span>Built with clean HTML &amp; CSS &middot; Hosted on GitHub Pages</span>
+        <p>&copy; 2026 Chukwudi Joseph Okechukwu. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="https://github.com/Chuksbrownj" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/chuksbrownj/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="mailto:Alvainsmart@gmail.com">E-mail</a>
+        </div>
     </footer>
 
     <script>
-        function copyEmail() {
-            const btn = document.getElementById("copyEmailBtn");
-            navigator.clipboard.writeText("Alvainsmart@gmail.com").then(() => {
-                btn.textContent = "Copied!";
-                setTimeout(() => {
-                    btn.textContent = "Copy Email";
-                }, 2000);
+        (function () {
+            // Theme toggle with persistence (dark theme default)
+            const root = document.documentElement;
+            const themeToggle = document.getElementById("themeToggle");
+            const sunIcon = document.getElementById("themeIconSun");
+            const moonIcon = document.getElementById("themeIconMoon");
+            const themeToggleText = document.getElementById("themeToggleText");
+
+            function applyTheme(theme) {
+                const resolved = theme === "light" ? "light" : "dark";
+                root.setAttribute("data-theme", resolved);
+                sunIcon.style.display = resolved === "dark" ? "block" : "none";
+                moonIcon.style.display = resolved === "light" ? "block" : "none";
+                themeToggleText.textContent = resolved === "dark" ? "Light" : "Dark";
+                const label = resolved === "dark" ? "Switch to light mode" : "Switch to dark mode";
+                themeToggle.setAttribute("aria-label", label);
+                themeToggle.setAttribute("title", label);
+            }
+
+            const savedTheme = localStorage.getItem("portfolio-theme") || "dark";
+            applyTheme(savedTheme);
+
+            themeToggle.addEventListener("click", () => {
+                const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+                applyTheme(next);
+                localStorage.setItem("portfolio-theme", next);
             });
-        }
+
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+            const navLinks = document.getElementById("navLinks");
+            mobileMenuBtn.addEventListener("click", () => {
+                navLinks.classList.toggle("open");
+            });
+
+            navLinks.querySelectorAll("a").forEach((link) => {
+                link.addEventListener("click", () => navLinks.classList.remove("open"));
+            });
+
+            // Hero typewriter animation
+            const firstPart = "Chukwudi Joseph ";
+            const lastPart = "Okechukwu";
+            const typedFirst = document.getElementById("typedFirst");
+            const typedLast = document.getElementById("typedLast");
+            const cursor = document.getElementById("typingCursor");
+
+            const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (prefersReducedMotion) {
+                typedFirst.textContent = firstPart;
+                typedLast.textContent = lastPart;
+                cursor.classList.add("done");
+            } else {
+                let idx = 0;
+                const total = firstPart.length + lastPart.length;
+                const typeNext = () => {
+                    if (idx < firstPart.length) {
+                        typedFirst.textContent += firstPart[idx];
+                    } else if (idx < total) {
+                        typedLast.textContent += lastPart[idx - firstPart.length];
+                    }
+                    idx++;
+                    if (idx < total) {
+                        setTimeout(typeNext, 42);
+                    } else {
+                        cursor.classList.add("done");
+                    }
+                };
+                setTimeout(typeNext, 180);
+            }
+
+            // Copy email
+            const copyBtn = document.getElementById("copyEmailBtn");
+            const copyLabel = document.getElementById("copyEmailLabel");
+            copyBtn.addEventListener("click", () => {
+                navigator.clipboard.writeText("Alvainsmart@gmail.com").then(() => {
+                    copyLabel.textContent = "Copied!";
+                    setTimeout(() => {
+                        copyLabel.textContent = "Copy";
+                    }, 2000);
+                });
+            });
+
+            // Project filtering
+            const filterBtns = document.querySelectorAll(".filter-btn");
+            const projectCards = document.querySelectorAll(".project-card");
+            const filterStatus = document.getElementById("filterStatus");
+
+            filterBtns.forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const filter = btn.getAttribute("data-filter");
+                    filterBtns.forEach((b) => b.classList.remove("active"));
+                    btn.classList.add("active");
+
+                    let visibleCount = 0;
+                    projectCards.forEach((card) => {
+                        const tech = (card.getAttribute("data-tech") || "").split(" ");
+                        const match = filter === "all" || tech.includes(filter);
+                        card.classList.toggle("hidden-card", !match);
+                        if (match) visibleCount++;
+                    });
+
+                    filterStatus.textContent =
+                        filter === "all"
+                            ? "Show all technologies"
+                            : `Showing ${visibleCount} project${visibleCount === 1 ? "" : "s"} using ${btn.textContent}`;
+                });
+            });
+
+            // Scroll reveal & active nav link
+            const revealEls = document.querySelectorAll(".reveal");
+            const revealObserver = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("visible");
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                },
+                { threshold: 0.08 }
+            );
+            revealEls.forEach((el) => revealObserver.observe(el));
+
+            const sections = document.querySelectorAll("main section[id]");
+            const navItems = document.querySelectorAll(".nav-link");
+            const navObserver = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            const id = entry.target.getAttribute("id");
+                            navItems.forEach((item) => {
+                                item.classList.toggle("active", item.getAttribute("href") === `#${id}`);
+                            });
+                        }
+                    });
+                },
+                { rootMargin: "-35% 0px -55% 0px" }
+            );
+            sections.forEach((sec) => navObserver.observe(sec));
+        })();
     </script>
 </body>
 
